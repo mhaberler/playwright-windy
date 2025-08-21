@@ -17,5 +17,5 @@ test('test', async ({ page }) => {
   await page.getByText('▷ Select Models').click();
   await page.getByText('ecmwfgfsiconEuiconiconD2namConushrrrConusnems').click();
   await page.getByText('Start', { exact: true }).click();
-  await page.getByText('Start', { exact: true }).click();
+  await page.getByText('gpx').click();
 });
