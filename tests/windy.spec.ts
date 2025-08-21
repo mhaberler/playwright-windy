@@ -1,6 +1,13 @@
 import { test, expect } from '@playwright/test';
 
+
+
 test('test', async ({ page }) => {
+  // Listen for all console events and handle errors
+  page.on('console', msg => {
+    if (msg.type() === 'error')
+      console.log(`Error text: "${msg.text()}"`);
+  });
   await page.goto('https://www.windy.com/?48.205,16.380,5');
   await page.locator('a').filter({ hasText: 'Menu' }).click();
   await page.getByText('Install Windy Plugin').click();
